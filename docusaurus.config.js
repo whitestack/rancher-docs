@@ -5,12 +5,12 @@ const tailwindPlugin = require('./plugins/tailwind-plugin.cjs');
 module.exports = {
   title: "WhiteCruiser Manager",
   tagline: "",
-  url: "https://whitestack.com",
-  baseUrl: "/",
+  url: "https://customers.whitestack.com",
+  baseUrl: "/whitecruiser-manager/",
   onBrokenLinks: "warn",
   onBrokenMarkdownLinks: "warn",
-  favicon: "img/favicon.png",
-  organizationName: "rancher", // Usually your GitHub org/user name.
+  favicon: "img/favicon.ico",
+  organizationName: "whitestack", // Usually your GitHub org/user name.
   projectName: "rancher-docs", // Usually your repo name.
   trailingSlash: false,
   i18n: {
@@ -49,40 +49,24 @@ module.exports = {
       },
     },
     colorMode: {
-      // 'light' | 'dark'
-      defaultMode: "dark",
-
-      // Hides the switch in the navbar
-      // Useful if you want to support a single color mode
+      defaultMode: "light",
       disableSwitch: false,
     },
     prism: {
       additionalLanguages: ["rust"],
     },
     navbar: {
-      style: "dark",
       title: "",
       logo: {
         alt: "WhiteCruiser",
         src: "img/whitecruiser-logo.png",
         // href: 'en',
       },
-      items: [
-        {
-          type: "docsVersionDropdown",
-          position: "left",
-          dropdownActiveClassDisabled: false,
-        },
-        {
-          type: "search",
-          position: "left",
-        },
-      ],
+      items: [],
     },
     footer: {
       style: "dark",
       links: [],
-      copyright: `Copyright © ${new Date().getFullYear()} Whitestack. All Rights Reserved.`,
     },
   },
   presets: [
@@ -93,8 +77,6 @@ module.exports = {
           routeBasePath: "/", // Serve the docs at the site's root
           /* other docs plugin options */
           sidebarPath: require.resolve("./sidebars.js"),
-          showLastUpdateTime: true,
-          editUrl: "https://github.com/rancher/rancher-docs/edit/main/",
           lastVersion: "2.14",
           onlyIncludeVersions: ["2.14"],
           versions: {
@@ -104,8 +86,7 @@ module.exports = {
             },
           },
         },
-        blog: false, // Optional: disable the blog plugin
-        // ...
+        blog: false,
         theme: {
           customCss: [require.resolve("./src/css/custom.css")],
         },
@@ -157,6 +138,17 @@ module.exports = {
   ],
   plugins: [
     tailwindPlugin,
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        language: ['en'],
+        indexBlog: false,
+        docsRouteBasePath: '/',
+        docsDir: 'docs',
+        searchResultLimits: 8,
+      },
+    ],
     [
       "@docusaurus/plugin-client-redirects",
       {
